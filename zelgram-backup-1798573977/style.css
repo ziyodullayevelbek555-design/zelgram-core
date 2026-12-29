@@ -1,0 +1,60 @@
+:root { --zg-neon: 0, 229, 255; --zg-blur: 14px; }
+
+html.zg-glass #Main > div:not([id]) > div > :is(canvas, .wallpaper-snapshot) { display: none; }
+html.zg-glass #MiddleColumn {
+  --color-background: rgba(20, 26, 44, .7);
+  --color-background-own: rgba(var(--zg-neon), .18);
+  --color-text: #eef4ff;
+  --color-text-secondary: #9fb0cc;
+  --color-links: rgb(var(--zg-neon));
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(var(--zg-neon), .34), transparent 34%),
+    radial-gradient(circle at 88% 82%, rgba(var(--zg-neon), .2), transparent 40%),
+    #070a14;
+}
+html.zg-glass #MiddleColumn :is(.message-content.has-solid-background, .composer-wrapper) {
+  backdrop-filter: blur(var(--zg-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--zg-blur)) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 0 1px rgba(var(--zg-neon), .35);
+}
+
+html.zg-private :is(.ListItem .info, .MiddleHeader .info, .MessageList .message-content,
+  .HeaderPinnedMessage, .EmbeddedMessage, .zg-item) { filter: blur(7px); }
+html.zg-private :is(.ListItem:hover .info, .MiddleHeader .info:hover, .MessageList .message-content:hover,
+  .HeaderPinnedMessage:hover, .EmbeddedMessage:hover, .zg-item:hover) { filter: none; }
+
+.zg-menu { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .6rem 1rem;
+  border: 0; background: none; color: var(--color-text); font: inherit; cursor: pointer; text-align: start; }
+.zg-menu:hover { background: var(--color-interactive-element-hover, rgba(128,128,128,.15)); }
+.zg-dialog { width: min(360px, 92vw); max-height: 85vh; padding: 20px; color: #eef4ff; background: #0d1324;
+  border: 1px solid rgba(var(--zg-neon), .5); border-radius: 18px; box-shadow: 0 0 40px rgba(var(--zg-neon), .25); }
+.zg-dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+.zg-dialog :is(label, .zg-row) { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin: 10px 0; }
+.zg-dialog button { flex: 1; min-height: 38px; padding: 0 12px; color: inherit; cursor: pointer;
+  background: rgba(255,255,255,.08); border: 1px solid transparent; border-radius: 10px; }
+.zg-dialog button[aria-pressed="true"] { border-color: rgb(var(--zg-neon)); }
+.zg-dialog button:disabled { opacity: .35; cursor: default; }
+.zg-dialog input { accent-color: rgb(var(--zg-neon)); width: 20px; height: 20px; }
+.zg-dialog input[type="range"] { flex: 1; width: auto; }
+.zg-item { padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); white-space: pre-wrap; overflow-wrap: anywhere; }
+.zg-toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3000;
+  padding: 10px 18px; border-radius: 12px; color: #fff; background: #0d1324; border: 1px solid rgb(var(--zg-neon)); }
+.zg-translation { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(var(--zg-neon), .7); white-space: pre-wrap; }
+
+/* Lenta (News) */
+.zg-feed-dialog { width: min(620px, 95vw); max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+.zg-feed-dialog:not([open]) { display: none; }
+.zg-feed-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.zg-feed-search { width: 100% !important; height: 38px !important; padding: 0 12px; margin-bottom: 10px;
+  border-radius: 10px; border: 1px solid rgba(var(--zg-neon), .35); background: rgba(255,255,255,.06); color: #eef4ff; }
+.zg-feed-list { flex: 1; overflow-y: auto; display: grid; gap: 10px; padding-right: 4px; }
+.zg-feed-card { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(var(--zg-neon), .22); display: grid; gap: 8px; }
+.zg-feed-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+.zg-feed-card-head b { color: rgb(var(--zg-neon)); }
+.zg-feed-card-head span { color: #9fb0cc; font-size: 11px; }
+.zg-feed-card-text { margin: 0; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.zg-feed-open { justify-self: end; flex: 0 !important; min-height: 32px !important; font-size: 12px;
+  border-color: rgba(var(--zg-neon), .4) !important; }
+.zg-feed-empty { text-align: center; color: #9fb0cc; padding: 36px 12px; font-size: 13px; }

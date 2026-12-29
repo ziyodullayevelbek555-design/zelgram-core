@@ -1,0 +1,104 @@
+.zx-ghost,
+.zx-voice {
+  cursor: pointer;
+
+  flex-shrink: 0;
+
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+
+  opacity: 0.55;
+  background: transparent;
+}
+
+.zx-voice {
+  touch-action: none;
+  user-select: none;
+  align-self: flex-end;
+}
+
+.zx-ghost.on,
+.zx-voice.on {
+  border-color: #39f5e0;
+  opacity: 1;
+  box-shadow: 0 0 0.75rem #39f5e0, inset 0 0 0.5rem #39f5e0;
+}
+
+.message-time[data-zsec]::after {
+  content: attr(data-zsec);
+}
+
+.zx-toast,
+.zx-modal {
+  position: fixed;
+  z-index: 2000;
+}
+
+.zx-toast {
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  max-width: 90vw;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.75rem;
+
+  color: var(--color-text);
+
+  background: var(--color-background);
+}
+
+.zx-modal {
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgb(0 0 0 / 50%);
+}
+
+.zx-box {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  width: min(26rem, 94vw);
+  max-height: 88vh;
+  padding: 1.25rem;
+  border-radius: 1rem;
+
+  color: var(--color-text);
+
+  background: var(--color-background);
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .zx-check {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+}
+
+.zx-box textarea,
+.zx-box select,
+.zx-box input,
+.zx-box button,
+.zx-open {
+  padding: 0.5rem;
+  border: 1px solid var(--color-borders);
+  border-radius: 0.5rem;
+
+  font: inherit;
+  color: var(--color-text);
+
+  background: var(--color-background);
+}

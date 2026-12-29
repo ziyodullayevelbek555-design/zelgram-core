@@ -111,6 +111,9 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "@cryptography/aes": "^0.1.1",
     "@noble/ciphers": "2.5.0",
     "@tauri-apps/api": "^2.13.0",

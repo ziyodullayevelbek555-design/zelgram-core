@@ -1,0 +1,176 @@
+.zf-root {
+  position: fixed;
+  z-index: 900;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  color: var(--color-text);
+
+  background: var(--color-background-secondary);
+}
+
+.zf-top, .zf-chips, .zf-actions, .zf-head, .zf-setting {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.zf-top {
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  background: var(--color-background);
+}
+
+.zf-top h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.zf-search {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.zf-root button, .zf-setting button, .zf-search {
+  padding: 0.375rem 0.6875rem;
+  border: 1px solid var(--color-borders);
+  border-radius: 0.625rem;
+
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--color-text);
+
+  background: var(--color-background);
+}
+
+.zf-root button, .zf-setting button { cursor: pointer; }
+
+.zf-root button:hover, .zf-setting button:hover { border-color: var(--color-primary); }
+
+.zf-root :focus-visible { outline: 2px solid var(--color-primary); }
+
+.zf-chips {
+  overflow-x: auto;
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  background: var(--color-background);
+}
+
+.zf-chips button { flex-shrink: 0; }
+
+.zf-root .zf-chips button.on {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0.625rem var(--color-primary);
+}
+
+.zf-status {
+  padding: 0.25rem 1rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.zf-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.5rem max(1rem, calc(50% - 20rem)) 2rem;
+}
+
+.zf-card {
+  margin-bottom: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-borders);
+  border-radius: 1rem;
+
+  background: var(--color-background);
+}
+
+.zf-card.unread { border-left: 3px solid var(--color-primary); }
+
+.zf-head time {
+  margin-left: auto;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+.zf-new {
+  font-size: 0.75rem;
+  color: var(--color-primary);
+}
+
+.zf-text {
+  user-select: text;
+
+  margin-top: 0.375rem;
+
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.zf-text.clamp {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+
+.zf-media {
+  display: block;
+
+  width: 100%;
+  max-height: 24rem;
+  margin-top: 0.5rem;
+  border-radius: 0.625rem;
+
+  object-fit: cover;
+}
+
+.zf-tag {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.zf-actions {
+  flex-wrap: wrap;
+  margin-top: 0.6875rem;
+}
+
+.zf-views {
+  margin-right: auto;
+  font-size: 0.8125rem;
+  opacity: 0.65;
+}
+
+.zf-load {
+  display: block;
+  margin: 0.5rem auto;
+}
+
+.zf-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.zf-setting {
+  flex-wrap: wrap;
+  padding: 0.75rem;
+}
+
+.zf-entry {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  white-space: pre;
+}
+
+.zf-root.blurred .zf-head strong,
+.zf-root.blurred .zf-body {
+  filter: blur(7px);
+  transition: filter 0.15s;
+}
+
+.zf-root.blurred .zf-card:hover .zf-head strong,
+.zf-root.blurred .zf-card:hover .zf-body { filter: none; }

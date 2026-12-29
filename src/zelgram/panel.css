@@ -1,0 +1,24 @@
+.zg-dialog.zp[open] { display: flex; flex-direction: column; width: min(440px, 100vw); max-height: 90dvh; padding: 14px; }
+.zp-head, .zp-tabs, .zp-actions { display: flex; gap: 6px; align-items: center; }
+.zp-head h3 { flex: 1; margin: 0; }
+.zp-head button { flex: 0 0 auto; min-width: 42px; }
+.zp-tabs { margin: 10px 0; }
+.zp-tabs button.on { border-color: rgb(var(--zg-neon)); }
+.zg-dialog.zp button, .zp select, .zp input[type="number"] { min-height: 42px; }
+.zp-body { overflow-y: auto; scroll-behavior: smooth; }
+.zg-dialog.zp .zp-row { min-height: 42px; }
+.zp select, .zp textarea, .zp input[type="number"] { width: 50%; color: #eef4ff; background: #1a2238; border: 0; border-radius: 8px; padding: 6px; }
+.zg-dialog.zp .zp-switch { appearance: none; flex: 0 0 auto; width: 46px; height: 28px; border-radius: 14px; cursor: pointer;
+  background: radial-gradient(circle at 14px 50%, #fff 11px, #566 12px); }
+.zg-dialog.zp .zp-switch:checked { background: radial-gradient(circle at 32px 50%, #fff 11px, rgb(var(--zg-neon)) 12px); }
+.zg-menu, .zg-dialog button { min-height: 42px; }
+.zx-ghost, .zx-voice { min-width: 42px; min-height: 42px; }
+.zx-ghost.on { animation: zg-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes zg-pulse { to { box-shadow: 0 0 2px #39f5e0; } }
+html.zg-private .zg-peek { filter: none !important; }
+html.zg-no-stories #StoryRibbon { display: none !important; }
+html.zg-no-folders .ChatFolders .TabList { display: none !important; }
+.zg-edits { display: block; min-height: 42px; border: 0; background: none; color: var(--color-links); cursor: pointer; }
+@media (max-width: 600px) {
+  .zg-dialog.zp, .zg-feed-dialog { width: 100vw !important; max-width: 100vw; max-height: 100dvh; border-radius: 0; }
+}
